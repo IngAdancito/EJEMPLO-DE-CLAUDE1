@@ -1,0 +1,248 @@
+/* ============================================================
+   PRODUCTO DETALLE
+   ============================================================ */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0 30px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--text-dim); transition: color var(--transition); }
+.breadcrumb a:hover { color: var(--primary-light); }
+.breadcrumb .sep { opacity: 0.4; }
+.breadcrumb .actual { color: var(--text-muted); }
+
+/* ---- Layout detalle ---- */
+.detalle-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+}
+
+/* ---- Galería ---- */
+.galeria-wrapper { position: sticky; top: calc(var(--navbar-h) + 24px); }
+.galeria-principal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  position: relative;
+}
+.galeria-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+.galeria-zoom-badge {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(7,11,20,0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.galeria-thumbs {
+  display: flex;
+  gap: 10px;
+}
+.thumb {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.thumb:hover { border-color: var(--border-light); }
+.thumb.activo { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(99,102,241,0.3); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Info producto ---- */
+.producto-info { display: flex; flex-direction: column; gap: 24px; }
+
+.info-header {}
+.info-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.info-nombre {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.info-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.info-rating .rating-num {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+.info-rating .reviews-count {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
+.info-precio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.info-precio .precio-actual { font-size: 2rem; }
+.envio-gratis {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--success);
+  font-weight: 500;
+}
+
+/* Stock */
+.info-stock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.stock-indicator {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.stock-indicator.disponible { background: var(--success); box-shadow: 0 0 8px rgba(16,185,129,0.5); }
+.stock-indicator.bajo { background: var(--warning); box-shadow: 0 0 8px rgba(245,158,11,0.5); }
+.stock-indicator.agotado { background: var(--danger); }
+
+/* Cantidad */
+.cantidad-wrapper { display: flex; flex-direction: column; gap: 8px; }
+.cantidad-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+.cantidad-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  width: fit-content;
+}
+.cant-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: all var(--transition);
+  font-weight: 600;
+}
+.cant-btn:hover { background: var(--bg-card-hover); color: var(--text); }
+.cant-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cant-valor {
+  min-width: 48px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  height: 40px;
+  line-height: 40px;
+}
+
+/* CTA */
+.cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-buttons .btn { flex: 1; min-width: 140px; }
+
+/* Specs */
+.specs-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.spec-row {
+  display: flex;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  transition: background var(--transition);
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-row:hover { background: var(--bg-card-hover); }
+.spec-key { width: 45%; color: var(--text-dim); font-weight: 500; }
+.spec-val { color: var(--text); font-weight: 500; }
+
+/* Garantía */
+.garantias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.garantia-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 14px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.garantia-item .gi-icono { font-size: 1.4rem; }
+.garantia-item .gi-titulo { font-size: 0.75rem; font-weight: 600; color: var(--text); }
+.garantia-item .gi-desc { font-size: 0.68rem; color: var(--text-dim); }
+
+/* ---- Productos relacionados ---- */
+.relacionados { padding: 40px 0; border-top: 1px solid var(--border); }
+.relacionados h2 { margin-bottom: 24px; }
+.relacionados-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .detalle-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .galeria-wrapper { position: static; }
+  .garantias { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .garantias { grid-template-columns: 1fr 1fr; }
+  .cta-buttons { flex-direction: column; }
+}

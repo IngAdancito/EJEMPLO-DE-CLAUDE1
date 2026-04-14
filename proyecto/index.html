@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore Pro — Tecnología de vanguardia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Nuevos lanzamientos 2024
+        </div>
+        <h1>
+          Tecnología que
+          <span class="gradient-text">transforma</span>
+          tu mundo
+        </h1>
+        <p>Descubre los dispositivos más avanzados del mercado. Smartphones, laptops, consolas, audio y mucho más con los mejores precios garantizados.</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary btn--lg" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Ver productos
+          </button>
+          <button class="btn btn--ghost btn--lg" onclick="filtrarCategoria('smartphones')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/></svg>
+            Smartphones
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">16+</div>
+            <div class="hero-stat-label">Productos Premium</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">24h</div>
+            <div class="hero-stat-label">Envío Express</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">2 años</div>
+            <div class="hero-stat-label">Garantía oficial</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-mini">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80" alt="MacBook">
+        </div>
+        <div class="hero-card-mini">
+          <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&q=80" alt="iPhone">
+        </div>
+        <div class="hero-card-mini">
+          <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=300&q=80" alt="PS5">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="productos" class="container">
+    <div class="layout-main">
+
+      <!-- SIDEBAR FILTROS -->
+      <aside class="sidebar" id="sidebar">
+
+        <!-- Categorías -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Categorías</div>
+          <div class="cat-list" id="cat-list"></div>
+        </div>
+
+        <!-- Precio -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Rango de precio</div>
+          <div class="price-range">
+            <div class="range-track" id="range-track">
+              <div class="range-fill" id="range-fill"></div>
+              <div class="range-inputs">
+                <input type="range" id="precio-min" min="0" max="2800" value="0" step="50">
+                <input type="range" id="precio-max" min="0" max="2800" value="2800" step="50">
+              </div>
+            </div>
+            <div class="price-labels">
+              <span id="label-min">$0</span>
+              <span id="label-max">$2,800</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordenar -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Ordenar por</div>
+          <select class="select-custom" id="ordenar">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="rating">Mejor valorados</option>
+            <option value="nuevos">Más nuevos</option>
+            <option value="descuento">Mayor descuento</option>
+          </select>
+        </div>
+
+        <!-- Disponibilidad -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Disponibilidad</div>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" id="cb-stock" checked>
+              <span class="checkbox-mark"></span>
+              <span class="checkbox-label">En stock</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="cb-oferta">
+              <span class="checkbox-mark"></span>
+              <span class="checkbox-label">Con descuento</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="cb-nuevo">
+              <span class="checkbox-mark"></span>
+              <span class="checkbox-label">Novedades</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-limpiar" id="btn-limpiar-filtros" onclick="limpiarFiltros()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          Limpiar filtros
+        </button>
+      </aside>
+
+      <!-- ÁREA PRODUCTOS -->
+      <section class="productos-area">
+        <div class="productos-header">
+          <div class="productos-titulo">
+            Mostrando <strong id="count-resultados">0</strong> de <strong id="count-total">16</strong> productos
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="btn-grid" title="Vista cuadrícula" onclick="setVista('grid')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="btn-lista" title="Vista lista" onclick="setVista('lista')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6" stroke-width="3"/><line x1="3" y1="12" x2="3.01" y2="12" stroke-width="3"/><line x1="3" y1="18" x2="3.01" y2="18" stroke-width="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="productos-grid" id="productos-grid"></div>
+
+        <div id="sin-resultados" class="estado-vacio">
+          <div class="estado-vacio-icono">🔍</div>
+          <h3>Sin resultados</h3>
+          <p>No encontramos productos con los filtros aplicados. Intenta cambiar los criterios de búsqueda.</p>
+          <button class="btn btn--ghost btn--sm" onclick="limpiarFiltros()">Limpiar filtros</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <span class="logo-text">TechStore<span class="logo-pro">Pro</span></span>
+      </div>
+      <p class="footer-copy">© 2024 TechStore Pro. Todos los derechos reservados.</p>
+      <nav class="footer-links">
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Soporte</a>
+        <a href="#">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS — orden importa -->
+  <script src="js/data/productos.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/components/carrito-state.js"></script>
+  <script src="js/components/notificacion.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+
+</body>
+</html>
